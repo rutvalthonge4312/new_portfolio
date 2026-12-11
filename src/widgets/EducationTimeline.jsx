@@ -3,37 +3,52 @@ import React from 'react';
 const EducationTimeline = () => {
   const educationData = [
     {
-      title: 'Secondary 10th (2019)',
-      description: 'I completed my 10th in 2019 from Maharashtra Vidyalaya, Barshi and secured 95.60% in 10th Board exams.',
+      institution: 'PES Modern College of Engineering, Pune',
+      period: '2021 – 2025',
+      degree: 'B.E. in Information Technology',
+      score: 'CGPA: 8.23',
     },
     {
-      title: 'Higher Secondary 12th (2021)',
-      description: 'I completed my 12th in 2021 from Mother Public School, Madha and secured 89.86% in 12th Board exams.',
+      institution: 'Mother Public School, Madha',
+      period: '2021',
+      degree: 'Class 12th (HSC), Maharashtra Board',
+      score: 'Percentage: 89.86%',
     },
     {
-      title: 'BTech at PESs MCOE,Pune (2021-2025)',
-      description: 'I am doing my BTech  in Information Technology at PES Modern College of Engineering, Pune from 2021 to 2025.',
+      institution: 'Maharashtra Vidyalaya, Barshi',
+      period: '2019',
+      degree: 'Class 10th (SSC), Maharashtra Board',
+      score: 'Percentage: 95.60%',
     },
   ];
 
   return (
-    <div className="timeline-container" id='education'>
+    <section className="timeline-container" id="education">
       <h2 className="timeline-title title-head">
         About <span>Education</span>
       </h2>
-      
+
       <div className="timeline">
         {educationData.map((item, index) => (
           <div key={index} className="timeline-item">
-            <div data-aos={index % 2 === 0 ? 'fade-left' : 'fade-right'} className={`timeline-content ${index % 2 === 0 ? 'left' : 'right'}`}>
-              <h3>{item.title}</h3>
-              <p>{item.description}</p>
+            <div
+              data-aos={index % 2 === 0 ? 'fade-left' : 'fade-right'}
+              className={`timeline-content ${
+                index % 2 === 0 ? 'left' : 'right'
+              }`}
+            >
+              <div className="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+                <span className="education-badge">{item.period}</span>
+                <span className="tech-pill">{item.score}</span>
+              </div>
+              <h3>{item.institution}</h3>
+              <p>{item.degree}</p>
             </div>
             <div className="timeline-dot"></div>
           </div>
         ))}
       </div>
-    </div>
+    </section>
   );
 };
 

@@ -1,41 +1,77 @@
-import React from 'react'
-import SkillCard from './sub_widgets/SkillCard'
+import React from 'react';
+import SkillCard from './sub_widgets/SkillCard';
+
+const skillGroups = [
+  {
+    icon: 'bx bx-code-curly',
+    title: 'Languages',
+    items: ['Java', 'Python', 'JavaScript', 'SQL', 'C'],
+  },
+  {
+    icon: 'bx bx-layout',
+    title: 'Frontend Development',
+    items: ['React.js (Redux)', 'HTML5', 'CSS3', 'Bootstrap'],
+  },
+  {
+    icon: 'bx bx-server',
+    title: 'Backend & Database',
+    items: [
+      'Java (JDBC, Spring, Spring Boot, Spring MVC)',
+      'Python Django REST Framework',
+      'RESTful APIs',
+      'MySQL',
+    ],
+  },
+  {
+    icon: 'bx bx-chip',
+    title: 'Technical Skills',
+    items: [
+      'Data Structures and Algorithms',
+      'Object-Oriented Programming',
+      'MVC Architecture',
+      'REST API Integration',
+      'SDLC',
+    ],
+  },
+  {
+    icon: 'bx bx-wrench',
+    title: 'Tools & Platforms',
+    items: ['Git', 'GitHub', 'GitLab', 'Postman', 'Jira', 'Figma'],
+  },
+  {
+    icon: 'bx bx-book-open',
+    title: 'Relevant Coursework',
+    items: [
+      'Object-Oriented Programming',
+      'Data Structures and Algorithms',
+      'Database Management Systems',
+      'Web Development',
+      'Android Development',
+    ],
+  },
+];
 
 function Skills() {
-    return (
-        <div className='container' id='skill'>
-            <h2 className='title-head'>My <strong>Skills</strong></h2>
-            <div className="container d-flex flex-wrap">
-                <SkillCard
-                    classNamePassed="bx bx-code-alt"
-                    headingContent="Web Developement"
-                    para="
-            I am a Full stack MERN Web-Developer and skilled in frontend with
-            good knowledge of React.js, Flutter and for backend with Node.js, Express.js, Python Django REST API, Java(MVC)
-            and Mongo-DB. I have done lots of Full stack projects using above
-            mentioned Tech stack.
-          "
-                />
-                <SkillCard
-                    classNamePassed="bx bxl-flutter"
-                    headingContent="Anderoid Developement"
-                    para="
-            I am doing Anderoid Developement using Flutter where I came across a
-            completely new Language Dart.With Flutter we can do Hybrid-App
-            developement that is we can make app for ios as well as anderoid
-            users simulteneously
-          "
-                />
-                <SkillCard
-                    classNamePassed="bx bx-data"
-                    headingContent=" Mastering Deployment"
-                    para="
-           I have not started working extensively on deployment yet, but in the future, I definitely plan to explore this area more. Deployment is crucial for delivering applications to end-users, ensuring reliability, scalability, and performance. Understanding tools and services like Docker, Kubernetes, and CI/CD pipelines will be essential as I work on bringing my projects to production.
-          "
-                />
+  return (
+    <section className="section-alt" id="skill">
+      <div className="container">
+        <h2 className="title-head text-center">
+          Skills &amp; <strong>Coursework</strong>
+        </h2>
+        <div className="row g-4">
+          {skillGroups.map((group, index) => (
+            <div key={index} className="col-lg-4 col-md-6 col-12">
+              <SkillCard
+                classNamePassed={group.icon}
+                headingContent={group.title}
+                items={group.items}
+              />
             </div>
+          ))}
         </div>
-    )
+      </div>
+    </section>
+  );
 }
 
-export default Skills
+export default Skills;

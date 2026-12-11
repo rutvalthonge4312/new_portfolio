@@ -11,6 +11,7 @@ import "bootstrap/dist/js/bootstrap.bundle.min";
 import '@fortawesome/fontawesome-free/css/all.min.css';
 import AOS from 'aos';
 import 'aos/dist/aos.css';
+import Certifications from './widgets/Certifications';
 import Footer from './widgets/Footer';
 
 function App() {
@@ -47,11 +48,12 @@ function App() {
     <div className="App">
       <Navbar />
       <ProfilePage />
-      <EducationTimeline />
-      <Skills />
-      <Projects />
       <Experince />
-      <Footer/>
+      <Projects />
+      <Skills />
+      <EducationTimeline />
+      <Certifications />
+      <Footer />
 
       {/* Back to Top Button */}
       {showTopButton && (
@@ -61,13 +63,15 @@ function App() {
             position: 'fixed',
             bottom: '20px',
             right: '20px',
-            padding: '10px',
-            borderRadius: '20%',
-            backgroundColor: '#0e192d',
-            color: '#fff',
-            border: 'none',
+            width: '44px',
+            height: '44px',
+            borderRadius: '12px',
+            backgroundColor: '#112240',
+            color: '#00bfff',
+            border: '1px solid rgba(0, 191, 255, 0.5)',
+            boxShadow: '0 4px 14px rgba(0, 0, 0, 0.35)',
             cursor: 'pointer',
-            fontSize: '1.5rem',
+            fontSize: '1.15rem',
             zIndex: '1000',
           }}
           aria-label="Back to Top"
